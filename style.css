@@ -1,0 +1,353 @@
+* {                           /* questo * seleziona tutti gli elementi*/
+box-sizing: border-box;       /*indica che larghezza e altezza comprendono anche padding e bordi*/
+}
+
+body {
+   font-family: Arial, Sans-serif; 
+   margin: 0;
+    min-height: 100vh;
+   background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #172554 45%,
+    #1e40af 100%
+);
+    text-align: center;
+    padding: 1.5rem;
+}
+
+h1 {
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+p {
+     color: #cbd5e1;
+    font-size: 1.1rem;
+}
+button {
+    background-color: #2563eb;
+    color: white;
+    border-radius: 0.5rem;
+    border: none;              /*browser assegna gia un bordo ai pulsanti*/
+    cursor: pointer; 
+    padding: 0.7rem 1.2rem;     /*spazio interno sopra e sotto e poi destra e sinistra*/
+    font-size: 1rem; 
+} 
+
+button:hover    {
+    background-color: #1d4ed8;
+}
+
+input {
+    padding: 0.7rem;
+    margin-right: 0.5rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #cbd5e1;
+}
+
+#risultato {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 1.5rem;
+    box-shadow: 0 0.8rem 2rem rgba(30, 64, 175, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+
+#icona-meteo {
+    font-size: 4rem;
+}
+
+#previsioni {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 1rem;
+}
+
+#previsioni-orarie {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 1rem;
+}
+
+.schedaOrari {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1.2rem;
+    padding: 1.2rem;
+    min-width: 9rem;
+    text-align: center;
+    box-shadow: 0 0.4rem 1rem rgba(30, 64, 175, 0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.schedaOrari:hover {
+    transform: translateY(-0.3rem);
+}
+
+.schedaOrari h3 {
+    color: #ffffff;
+    margin-top: 0;
+}
+
+.schedaOrari p {
+    margin: 0.5rem 0;
+    color: #cbd5e1;
+}
+
+
+.scheda:hover {
+    transform: translateY(-0.3rem);
+}
+
+.scheda {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1.2rem;
+    padding: 1.2rem;
+    min-width: 8rem;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 0.4rem 1rem rgba(30, 64, 175, 0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.scheda h3 {
+    margin-top: 0;
+    text-transform: capitalize;
+    color: #ffffff;
+}
+
+.scheda p {
+    margin: 0.5rem 0;
+}
+
+.scheda .temperatura-minima {
+    color: #7dd3fc
+}
+
+.scheda .temperatura-massima {
+    color: #e97f06
+}
+
+
+/* Icona del meteo */
+#icona-meteo {
+    font-size: 5rem;
+    margin: 0.5rem 0;
+    line-height: 1.2;
+}
+
+/* Nome della città */
+#citta {
+    color: #1e3a8a;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+/* Temperatura attuale e min/max */
+#temperatura {
+    color: #1d4ed8;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 0.8rem 0;
+}
+
+/* Descrizione delle condizioni */
+#condizioni {
+    color: #475569;
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+    text-transform: capitalize;
+}
+
+#input-citta {
+    max-width: 100%;
+    width: 280px;
+    padding: 0.9rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 0.8rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #1e3a8a;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Quando clicchiamo nel campo */
+#input-citta:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+/* Pulsante di ricerca */
+#btn-cerca {
+    padding: 0.9rem 1.4rem;
+    margin: 0.3rem;
+    border: none;
+    border-radius: 0.8rem;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0.3rem 0.8rem rgba(37, 99, 235, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Effetto al passaggio del mouse */
+#btn-cerca:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(37, 99, 235, 0.3);
+}
+
+
+.scheda.selezionata {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 0.5rem 1.2rem rgba(37, 99, 235, 0.3);
+}
+
+/* Il titolo del giorno selezionato */
+.scheda.selezionata h3 {
+    color: white;
+}
+
+/* Le temperature del giorno selezionato */
+.scheda.selezionata .temperatura-minima,
+.scheda.selezionata .temperatura-massima {
+    color: white;
+}
+
+
+#titolo-orario {
+    display: none;
+}
+
+.benvenuto {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 20px 30px;
+    margin: 20px auto;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.icona-sole {
+    font-size: 38px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+#messaggio-benvenuto {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.sottotitolo {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+}
+
+
+.contenitore-preferiti {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+#btn-apri-preferiti {
+    background-color: white;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.7rem 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+.tendina-preferiti {
+    display: none;
+    position: absolute;
+    top: 3.5rem;
+    right: 0;
+    width: 15rem;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 100;
+}
+
+.tendina-preferiti.aperta {
+    display: block;
+}
+
+.btn-elimina-preferito {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0.3rem;
+}
+
+.btn-elimina-preferito:hover {
+    transform: scale(1.2);
+}
+
+.citta-preferita {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1edfa;
+    color: #35205c;
+    padding: 0.7rem;
+    margin: 0.5rem 0;
+    border-radius: 0.5rem;
+}
+
+@media (max-width: 600px) {
+
+    .contenitore-preferiti {
+        top: 0.5rem;
+        right: 0.5rem;
+    }
+
+    #btn-apri-preferiti {
+        padding: 0.5rem 0.7rem;
+        font-size: 1.2rem;
+    }
+
+    #btn-preferiti {
+        padding: 0.6rem 0.8rem;
+        font-size: 1.2rem;
+    }
+
+    .tendina-preferiti {
+        width: 13rem;
+        max-width: calc(100vw - 1rem);
+    }
+
+    #btn-preferiti {
+    display: block;
+    margin: 0.8rem auto;
+}
+}

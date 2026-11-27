@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+       <title>login</title>
+       <link rel="stylesheet" href="login.css">
+       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+       <script src="login.js" defer></script>
+    </head>
+    <body>
+        <div class="contenitore-login">
+           <h1 id="titolo">bentornato</h1> 
+           <p id="accedi">Accedi al tuo account</p>
+           <form id="form-login">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="inserisci la tua email" required>
+              <label for="password">Password</label>
+              <input type="password" id="password" placeholder="inserisci la tua password" required>
+              <button type="submit">Accedi</button>
+              <p id="messaggio-errore"></p>
+            </form>
+            <p class="link-registrazione">Non hai ancora un account?<a href="registrazione.html">Registrati</a>
+            </p>
+        </div>
+    </body>
+</html>

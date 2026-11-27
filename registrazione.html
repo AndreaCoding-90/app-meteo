@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+       <title>Registrazione</title>
+       <link rel="stylesheet" href="registrazione.css">
+       <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+       <script src="registrazione.js" defer></script>
+    </head>
+    <body>
+        <div class="contenitore-registrazione">
+         <h1>Crea il tuo account</h1> 
+         <p>Registrati per accedere ai servizi</p>
+         <form id="form-registrazione">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="inserisci la tua email" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="inserisci la tua password" required minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).*" title="La password deve contenere almeno 8 caratteri, una maiuscola, una minuscola e un numero">
+            <label for="conferma-password">Conferma password</label>
+            <input type="password" id="conferma-password" placeholder="Conferma la tua password" required>
+            <p id="messaggio-errore"></p>
+            <button type="submit">registrati</button>
+         </form>
+         <p class="link-login">Hai già un account?<a href="login.html">Accedi</a>
+</p>
+        </div>
+    </body>
+</html>

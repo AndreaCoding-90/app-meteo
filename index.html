@@ -1,0 +1,46 @@
+<!DOCTYPE html>    <!--comunica al browser che stiamo usando HTML5.-->
+<html lang="it">   <!--apre il documento HTML e specifica che la lingua è l'italiano.-->
+    <head>       
+        <meta charset="UTF-8">                           <!--permette di gestire correttamente caratteri come le lettere accentate.-->
+        <title>La mia App Meteo</title>                  <!--imposta il titolo mostrato nella scheda del browser.-->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+       
+             <button id="btn-esci">Esci</button>
+        <div class="benvenuto">
+            <span class="icona-sole">☀️</span>
+            <p id="messaggio-benvenuto"></p>
+            <span class="sottotitolo">Che tempo fa oggi?</span>
+        </div>
+        <h1>La mia App Meteo</h1>
+        <p>scopri il meteo della tua città</p>
+        <input type="text" id="input-citta" placeholder="inserisci una città">
+        <button id="btn-cerca">cerca meteo</button>
+        <button id="btn-preferiti">⭐</button>
+    <div class="contenitore-preferiti">
+        <button id="btn-apri-preferiti">⭐</button>
+        <div id="lista-preferiti" class="tendina-preferiti">
+      </div>
+    </div>
+        <div id="risultato">                     <!--id deve essere univoco nella pagina-->
+            <p id="citta"></p>
+            <p id="icona-meteo"></p>               
+            <p id="temperatura"></p>             <!--importante dedicare un paragrafo per ogni info cosi da modificare successivamente-->
+            <p id="condizioni"></p>         
+        </div>
+
+        <div id="previsioni"></div>
+        <h2 id="titolo-orario">Previsioni orarie</h2>
+        <div id="previsioni-orarie"></div>
+    </body>     
+
+</html>     
+
+
+
+
+
